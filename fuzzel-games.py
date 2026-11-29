@@ -38,7 +38,9 @@ def main():
         for item in dir_list:
             item_path = cur_path + "/" + item 
             # if dir or executable file list
-            if os.path.isdir(item_path) or os.access(item_path,os.X_OK):
+            if os.path.isdir(item_path):
+                option_list.append(item + "/")
+            elif os.access(item_path,os.X_OK):
                 option_list.append(item)
             else:
                 root,extension = os.path.splitext(item)
