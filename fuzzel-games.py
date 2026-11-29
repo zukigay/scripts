@@ -59,13 +59,12 @@ def main():
                 # selected folder 
                 old_paths.append(cur_path)
                 cur_path = sel_path
-            elif os.access(sel_path,os.X_OK):
-                # selected exeutable
-                os.execvp(sel_path,[sel_path])
             else:
                 root,extension = os.path.splitext(sel_path)
                 if extension in handlers:
                     os.execvp(handlers[extension],[handlers[extension],sel_path])
+                elif os.access(sel_path,os.X_OK):
+                    os.execvp(sel_path,[sel_path])
                 else:
                     raise Exception("Tried to run " + sel_path + " which has no handler")
 
